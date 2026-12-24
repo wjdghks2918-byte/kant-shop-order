@@ -8,6 +8,7 @@ products = {
     "이어폰": {"price": 50000, "stock": 4},
 }
 
+
 orders = [
     {"id": 1, "name": "철수", "items": {"키보드": 1, "마우스": 2}},
     {"id": 2, "name": "영희", "items": {"모니터": 1}},
@@ -20,11 +21,34 @@ orders = [
 print("=== 1. 주문별 금액 ===")
 # TODO 1. 주문마다 금액(가격 x 수량의 합)을 구해 출력하세요.
 
+for order in orders: #주문목록에서 주문마다
+    #print(order["items"].items()) 이렇게하니 키값과 벨류값이 같이나온다 딕셔너리에 keys는 키값만 나옴
+    total = 0
+    
+    for item, count in order["items"].items():  #키와 벨류 같이 해서 각각 item과 count로 지정
+        price = products[item]["price"] # 가격을 프로덕트에 위에서 지정한 아이템값을 찾아 프라이스 벨류값을 찾아감
+        total += price * count # 합계를 만들어 위에 위에서 나온 키값을 찾은 가격에 찾은 카운터 값을 곱함
+    
+    print(f'{order["id"]}번 주문 ({order["name"]}): {total}원') #포맷으로 바꿔야할 값만 {}지정
 
 print("=== 2. 할인 적용 ===")
 # TODO 2. 주문 금액이 100,000원 이상이면 10% 할인한 금액을,
 #         아니면 원래 금액을 출력하세요.
 
+for order in orders: #1번 for문에서 명령어가 종료 // 연결되는 것이 아닌 따로 배치
+    total = 0
+
+    for item, count in order["items"].items(): #order를 사용하려면 todo1은 끝났으니 다시
+            price = products[item]["price"]
+            total += price * count
+
+    if total >= 100000:
+        amount = (int(total * 0.9)) #튜터님이 알려주신대로 int는 안에 배치
+
+    else:
+            amount = total
+
+    print(f"{order["id"]}번 주문 ({order["name"]}): {amount}원") #amount로 교체
 
 print("=== 3. 상품별 주문 수량 ===")
 counts = {}  # 예: {"키보드": 4, ...}
@@ -49,3 +73,9 @@ print("=== 6. 주문 처리 ===")
 
 print("=== 7. 남은 재고 ===")
 # TODO 7. 주문 처리가 끝난 뒤 상품별로 남은 재고를 출력하세요.
+
+
+  #for t in f"[orders:"items"]*[produsts:"price"]원"
+     #for item, count in order["items"].items():
+       # price = products[item]["price"]
+       # total += price * count
